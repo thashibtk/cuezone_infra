@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Our Services | Residential & Commercial Construction | Cuezone Infra</title>
+
+  <style>
+    /* Service Card */
+    .service-card {
+      text-align: center;
+      padding: 20px 25px;
+      border-radius: 14px;
+      background: #ffffff;
+      transition: all 0.35s ease;
+      height: 90%;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      --service-bg: url('{% static "assets/img/all-images/services/service1.png" %}');
+    }
+
+    /* Background Opacity Layer */
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: var(--service-bg);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    /* Icon */
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--ztc-bg-bg-5);
+      color: var(--ztc-text-text-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s ease;
+    }
+
+    .service-icon i {
+      font-size: 28px;
+      transition: all 0.35s ease;
+    }
+
+    /* Hover Effects */
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--ztc-bg-bg-4);
+    }
+
+    .service-card:hover .service-icon i {
+      color: var(--ztc-text-text-1);
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    /* Button tweak */
+    .small-btn {
+      margin-top: 18px;
+      display: inline-block;
+    }
+
+  </style>
+
+  {% include 'components/header.html' %}
+</head>
+
+<body class="homepage2-body">
+  {% include 'components/loader.html' %}
+
+  {% include 'components/navbar.html' %}
+
+  <!--===== HERO AREA STARTS =======-->
+  <div class="hero-inner-section-area-sidebar">
+    <img src="{% static 'assets/img/all-images/hero/hero-services.webp' %}" alt="cuezoneinfra" class="hero-img1">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="hero-header-area text-center">
+            <a href="{% url 'home' %}">Home <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+              </svg>  Our Services</a>
+            <div class="space24"></div>
+            <h1>Our Services</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== HERO AREA ENDS =======-->
+
+  <!--===== SERVICES AREA STARTS =======-->
+  <div class="project1-section-area sp2">
+    <div class="container">
+
+      <!-- Heading -->
+      <div class="row">
+        <div class="col-lg-6 m-auto">
+          <div class="project-heading heading1 space-margin60 text-center">
+            <h5>Our Services</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">
+              Construction Solutions Built on Trust & Quality
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        {% for service in services %}
+        <div class="col-lg-4 col-md-6 mt-4">
+          <div class="project-featured-box service-card" 
+               style="{% if service.main_image %}--service-bg: url('{{ service.main_image.url }}');{% endif %}">
+            <div class="service-icon">
+              <i class="fa-solid fa-{{ service.icon }}"></i>
+            </div>
+            <a href="{% url 'service-detail' service.slug %}" class="head">{{ service.title }}</a>
+            <p>
+              {{ service.short_description }}
+            </p>
+            <a href="{% url 'service-detail' service.slug %}" class="theme-btn1 small-btn">Read More
+              <span class="arrow1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                </svg>
+              </span>
+              <span class="arrow2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                </svg>
+            </span>
+            </a>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-lg-12 text-center mt-5">
+            <p>No services content available at the moment. Please check back later.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <!--===== SERVICES AREA ENDS =======-->
+
+  <!--===== FAQ AREA STARTS =======-->
+  <div class="faq-section-area sp1">
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-6 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h5>FAQs</h5>
+            <div class="space20"></div>
+            <h2>Construction Questions Answered</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-10 m-auto">
+          <div class="faq-area">
+            <div class="accordion" id="accordionExample">
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" data-bs-toggle="collapse"
+                    data-bs-target="#q1" aria-expanded="true">
+                    How do I start a construction project with Cuezone Infra?
+                  </button>
+                </h2>
+                <div id="q1" class="accordion-collapse collapse show">
+                  <div class="accordion-body">
+                    <p>
+                      Contact us for an initial consultation. We understand
+                      your requirements, budget, and site details before planning.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#q2">
+                    Do you provide turnkey construction services?
+                  </button>
+                </h2>
+                <div id="q2" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Yes. We handle everything from design coordination and
+                      approvals to construction and final handover.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#q3">
+                    How do you ensure quality during construction?
+                  </button>
+                </h2>
+                <div id="q3" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Through regular site supervision, quality material usage,
+                      and strict inspection at every construction stage.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#q4">
+                    Will the project be completed on time?
+                  </button>
+                </h2>
+                <div id="q4" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      We follow planned schedules and transparent timelines
+                      to ensure timely and smooth project delivery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#q5">
+                    Do you handle renovations and interior works?
+                  </button>
+                </h2>
+                <div id="q5" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Yes. We offer renovation, remodeling, and complete
+                      interior solutions for residential and commercial spaces.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== FAQ AREA ENDS =======-->
+
+
+  {% include 'components/footer.html' %}
+
+</body>
+
+</html>

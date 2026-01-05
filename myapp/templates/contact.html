@@ -1,0 +1,347 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Contact Cuezone Infra | Construction Company in Kochi</title>
+  {% include 'components/header.html' %}
+  <style>
+    .map-a {
+      color: var(--ztc-text-text-5) !important;
+    }
+    .map-a:hover {
+      color: var(--ztc-bg-bg-5) !important;
+    }
+  </style>
+</head>
+
+<body class="homepage2-body" style="overflow: inherit;">
+  {% include 'components/loader.html' %}
+  {% include 'components/navbar.html' %}
+
+  <!--===== HERO AREA STARTS =======-->
+  <div class="hero-inner-section-area-sidebar">
+    <img src="{% static 'assets/img/all-images/hero/hero-contact.webp' %}" alt="Cuezone Infra" class="hero-img1">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="hero-header-area text-center">
+            <a href="{% url 'home' %}">
+              Home
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+              </svg>
+              Contact Us
+            </a>
+            <div class="space24"></div>
+            <h1>Contact Us</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== HERO AREA ENDS =======-->
+
+  <!--===== CONTACT AREA STARTS =======-->
+  <div class="contact-inner-section sp1">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- LEFT CONTENT -->
+        <div class="col-lg-6">
+          <div class="heading1">
+
+            <h5>Contact Cuezone Infra</h5>
+            <div class="space32"></div>
+
+            <h2>Let’s Build Strong & Reliable Infrastructure</h2>
+            <div class="space24"></div>
+
+            <p>
+              Cuezone Infra is a civil and infrastructure construction company delivering
+              dependable solutions across residential, commercial, industrial, and public
+              sector projects. From new construction and infrastructure development to
+              renovation and turnkey execution, we follow disciplined planning, quality
+              workmanship, and timely delivery.
+              <br><br>
+              Get in touch with us to discuss your project scope, technical requirements,
+              timelines, and budget. Our engineering and project management team will guide
+              you through every stage of execution.
+            </p>
+
+            <div class="space40"></div>
+
+            <!-- PHONE + EMAIL -->
+            <div class="number-address-area">
+
+              <div class="phone-number">
+                <div class="img1">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div class="content">
+                  <p>Phone Number</p>
+                  <a href="tel:+919995880884">+91 99958 80884</a>
+                </div>
+              </div>
+
+              <div class="phone-number m-0">
+                <div class="img1">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="content">
+                  <p>Email Address</p>
+                  <a href="mailto:info@cuezoneinfra.in">info@cuezoneinfra.in</a>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="space32"></div>
+
+            <!-- ADDRESS -->
+            <div class="number-address-area">
+              <div class="phone-number">
+                <div class="img1">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="content">
+                  <a href="https://maps.app.goo.gl/Rwkj3iNfDN95uYm5A">
+                    Cuezone Infra,<br class="d-lg-block d-none">
+                    Aluva, Kochi <br class="d-lg-block d-none">
+                    Kerala, India
+                  </a>
+                </div>
+              </div>
+
+              <div class="phone-number">
+                <a href="https://maps.app.goo.gl/Rwkj3iNfDN95uYm5A"
+                   target="_blank" class="map-a">
+                  View Our Office Location
+                </a>
+              </div>
+            </div>
+
+            <div class="space40"></div>
+
+            <!-- SOCIAL -->
+            <div class="social">
+              <p class="mb-2">Follow us for project updates and insights</p>
+              <ul>
+                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-lg-1"></div>
+
+        <!-- RIGHT FORM -->
+        <div class="col-lg-5">
+          <div class="contact-form-area">
+            <h4>Send Us Your Project Details</h4>
+            <p class="mb-3">
+              Share your requirements and our team will get back to you shortly.
+            </p>
+
+            <!-- Success/Error Messages -->
+            {% if messages %}
+              <div class="messages mb-4">
+                {% for message in messages %}
+                  <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <form action="{% url 'contact' %}" method="POST">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="input-area">
+                    <input type="text" name="full_name" placeholder="Your Full Name" required>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="input-area">
+                    <input type="email" name="email" placeholder="Your Email Address" required>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="input-area">
+                    <input type="number" name="phone" placeholder="Your Contact Number" required>
+                  </div>
+                </div>
+                
+                <div class="col-lg-12">
+                  <div class="input-area">
+                    <input type="text" name="place" placeholder="Your Place" required>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="input-area">
+                    <textarea name="message" placeholder="Briefly describe your project requirements" required></textarea>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="input-area">
+                    <button type="submit" class="theme-btn1">
+                      Submit Enquiry
+                      <span class="arrow1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          width="24" height="24" fill="currentColor">
+                          <path d="M12 13H4V11H12V4L20 12L12 20V13Z"/>
+                        </svg>
+                      </span>
+                      <span class="arrow2">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          width="24" height="24" fill="currentColor">
+                          <path d="M12 13H4V11H12V4L20 12L12 20V13Z"/>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="mapouter mt-4 rounded-3">
+          <div class="gmap_canvas">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.8880974011445!2d76.3519563!3d10.108245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080f0062edb275%3A0xffe619a9bfecf3c5!2sCuezone%20Infra%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1767269656063!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      
+      </div>
+    </div>
+  </div>
+  <!--===== CONTACT AREA ENDS =======-->
+
+  <!--===== FAQ AREA STARTS =======-->
+  <div class="faq-section-area sp1">
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-6 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h5>FAQs</h5>
+            <div class="space20"></div>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-10 m-auto">
+          <div class="faq-area">
+            <div class="accordion" id="accordionExample">
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne" aria-expanded="true">
+                    How do I initiate a project with Cuezone Infra?
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show">
+                  <div class="accordion-body">
+                    <p>
+                      You can contact us via phone, email, or enquiry form.
+                      Our team will assess your requirements, site conditions,
+                      and project objectives before proceeding.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo">
+                    Do you undertake government and PSU projects?
+                  </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Yes. We execute civil, infrastructure, and public sector
+                      projects including works for PSUs and government bodies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree">
+                    Do you provide turnkey construction services?
+                  </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Yes. We offer end-to-end turnkey solutions from planning
+                      and approvals to construction and final handover.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#collapseFour">
+                    How do you ensure quality and safety?
+                  </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Through strict quality control procedures, approved
+                      materials, safety protocols, and continuous supervision.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#collapseFive">
+                    How is project cost estimated?
+                  </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>
+                      Project cost is determined based on scope, technical
+                      complexity, materials, timelines, and site conditions,
+                      with full transparency.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== FAQ AREA ENDS =======-->
+
+  {% include 'components/footer.html' %}
+</body>
+</html>

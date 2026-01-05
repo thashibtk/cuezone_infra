@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Cuezone Infra - Real Esate Template</title>
+  {% include 'components/header.html' %}
+</head>
+
+<body class="homepage2-body" style="overflow: inherit;">
+  {% include 'components/loader.html' %}
+
+  {% include 'components/navbar.html' %}
+
+  <!--===== HERO AREA STARTS =======-->
+  <div class="hero-inner-section-area-sidebar">
+    <img src="{% if blog.main_image %}{{ blog.main_image.url }}{% else %}https://placehold.co/600x400?text={{ blog.title|urlencode }}{% endif %}" alt="cuezoneinfra" class="hero-img1">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="hero-header-area text-center">
+            <a href="{% url 'home' %}">Home <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+              </svg> Blog</a>
+            <div class="space24"></div>
+            <h1>{{ blog.title }}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== HERO AREA ENDS =======-->
+
+  <!--===== BLOG AREA STARTS =======-->
+  <div class="blog-inner-section sp1">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 d-none d-lg-block">
+          <div class="blog-siderbar">
+            <div class="all-category">
+
+              <div class="posts-area">
+                <h3>Recent Posts</h3>
+                {% for recent in recent_blogs %}
+                <div class="post-auhtor-area {% if not forloop.first %}box2{% endif %}">
+                  <div class="img1">
+                    <img src="{{ recent.main_image.url }}" alt="{{ recent.title }}">
+                  </div>
+                  <div class="content">
+                    <a href="{% url 'blog-detail' recent.slug %}" class="date"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2 11H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V11ZM17 3H21C21.5523 3 22 3.44772 22 4V9H2V4C2 3.44772 2.44772 3 3 3H7V1H9V3H15V1H17V3Z"></path>
+                      </svg> {{ recent.date|date:"d F Y" }}</a>
+                    <a href="{% url 'blog-detail' recent.slug %}" class="head">{{ recent.title|truncatechars:50 }}</a>
+                  </div>
+                </div>
+                {% empty %}
+                <p>No other posts available.</p>
+                {% endfor %}
+              </div>
+              <div class="space30"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="space40 d-lg-none d-block"></div>
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="blog-post-details-area heading1">
+                <div class="img1" style="overflow: hidden; border-radius: 8px;">
+                  <img src="{% if blog.main_image %}{{ blog.main_image.url }}{% else %}https://placehold.co/600x400?text={{ blog.title|urlencode }}{% endif %}" 
+                       alt="{{ blog.title }}" 
+                       style="width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover;">
+                </div>
+                <div class="space32"></div>
+                <ul class="list-author">
+                  <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="21" viewBox="0 0 16 21" fill="none">
+                        <path d="M7.08317 12.8894V18.3327H8.9165V12.8894C12.5339 13.3405 15.3332 16.4264 15.3332 20.166H0.666504C0.666504 16.4264 3.46572 13.3405 7.08317 12.8894ZM7.99984 11.916C4.96109 11.916 2.49984 9.45477 2.49984 6.41602C2.49984 3.37727 4.96109 0.916016 7.99984 0.916016C11.0386 0.916016 13.4998 3.37727 13.4998 6.41602C13.4998 9.45477 11.0386 11.916 7.99984 11.916Z" fill="#ffffffff" />
+                      </svg> Cuezone</li>
+                  <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M1.6665 9.16732H18.3332V16.6673C18.3332 17.1276 17.9601 17.5007 17.4998 17.5007H2.49984C2.0396 17.5007 1.6665 17.1276 1.6665 16.6673V9.16732ZM14.1665 2.50065H17.4998C17.9601 2.50065 18.3332 2.87375 18.3332 3.33398V7.50065H1.6665V3.33398C1.6665 2.87375 2.0396 2.50065 2.49984 2.50065H5.83317V0.833984H7.49984V2.50065H12.4998V0.833984H14.1665V2.50065Z" fill="#030E0F" />
+                      </svg> {{ blog.date|date:"d F Y" }}</a></li>
+                </ul>
+                <div class="space20"></div>
+                <h2>{{ blog.title }}</h2>
+                <div class="space18"></div>
+                {{ blog.content|safe }}
+                <div class="space32"></div>
+                <div class="tags-social">
+
+                  <div class="social">
+                    <ul>
+                      <li>Share:</li>
+                      <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+                      <li><a href="https://twitter.com/intent/tweet?text={{ blog.title|urlencode }}&url={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
+                      <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                      <li><a href="https://api.whatsapp.com/send?text={{ blog.title|urlencode }}%20{{ request.build_absolute_uri }}" class="m-0" target="_blank"><i class="fa-brands fa-whatsapp"></i></a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="space60"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-bottom-area d-block d-lg-none">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h2>Read More Recent Blogs</h2>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        {% for recent in recent_blogs %}
+        <div class="col-lg-4 col-md-6">
+          <div class="blog-single-boxarea h-100 d-flex flex-column">
+            <div class="img1 image-anime" style="height: 240px; width: 100%; overflow: hidden;">
+              <img src="{% if recent.main_image %}{{ recent.main_image.url }}{% else %}https://placehold.co/600x400?text={{ recent.title|urlencode }}{% endif %}" 
+                   alt="{{ recent.title }}" 
+                   style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="content-area flex-grow-1 d-flex flex-column">
+              <ul>
+                <li><a href="{% url 'blog-detail' recent.slug %}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M1.6665 9.16732H18.3332V16.6673C18.3332 17.1276 17.9601 17.5007 17.4998 17.5007H2.49984C2.0396 17.5007 1.6665 17.1276 1.6665 16.6673V9.16732ZM14.1665 2.50065H17.4998C17.9601 2.50065 18.3332 2.87375 18.3332 3.33398V7.50065H1.6665V3.33398C1.6665 2.87375 2.0396 2.50065 2.49984 2.50065H5.83317V0.833984H7.49984V2.50065H12.4998V0.833984H14.1665V2.50065Z" fill="#030E0F" />
+                    </svg> {{ recent.date|date:"d F Y" }}</a></li>
+                <li><a href="{% url 'blog-detail' recent.slug %}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="21" viewBox="0 0 16 21" fill="none">
+                      <path d="M7.08317 12.8894V18.3327H8.9165V12.8894C12.5339 13.3405 15.3332 16.4264 15.3332 20.166H0.666504C0.666504 16.4264 3.46572 13.3405 7.08317 12.8894ZM7.99984 11.916C4.96109 11.916 2.49984 9.45477 2.49984 6.41602C2.49984 3.37727 4.96109 0.916016 7.99984 0.916016C11.0386 0.916016 13.4998 3.37727 13.4998 6.41602C13.4998 9.45477 11.0386 11.916 7.99984 11.916Z" fill="#030E0F" />
+                    </svg> By {{ recent.author }}</a></li>
+              </ul>
+              <div class="space14"></div>
+              <a href="{% url 'blog-detail' recent.slug %}" class="head">{{ recent.title }}</a>
+              <div class="space20"></div>
+              <a href="{% url 'blog-detail' recent.slug %}" class="readmore mt-auto">learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.0508 12.361L7.39395 18.0179L5.97974 16.6037L11.6366 10.9468L6.68684 5.99707H18.0006V17.3108L13.0508 12.361Z"></path>
+                </svg></a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <!--===== BLOG AREA ENDS =======-->
+
+  {% include 'components/footer.html' %}
+
+</body>
+
+</html>

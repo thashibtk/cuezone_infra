@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ project.title }} | Project Details</title>
+  {% include 'components/header.html' %}
+  <style>
+      .project-detail-img {
+          width: 100%;
+          border-radius: 10px;
+          overflow: hidden;
+          margin-bottom: 30px;
+      }
+      .project-detail-img img {
+          width: 100%;
+          height: auto;
+      }
+      .project-info-box {
+          background: #f9f9f9;
+          padding: 30px;
+          border-radius: 10px;
+          border: 1px solid #eee;
+      }
+      .info-item {
+          margin-bottom: 20px;
+          border-bottom: 1px solid #e0e0e0;
+          padding-bottom: 15px;
+      }
+      .info-item:last-child {
+          border-bottom: none;
+          margin-bottom: 0;
+          padding-bottom: 0;
+      }
+      .info-label {
+          font-weight: 700;
+          color: #111;
+          display: block;
+          margin-bottom: 5px;
+          font-size: 14px;
+          text-transform: uppercase;
+      }
+      .info-value {
+          color: #555;
+          font-size: 16px;
+      }
+      .project-description {
+          line-height: 1.8;
+          color: #444;
+      }
+      /* Social Share */
+      .share-area {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin-top: 30px;
+          padding-top: 20px;
+          border-top: 1px solid #eee;
+      }
+      
+      .share-area span {
+          font-weight: 600;
+          color: #111;
+      }
+      
+      .share-links a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 35px;
+          height: 35px;
+          background: #f4f4f4;
+          color: #111;
+          border-radius: 50%;
+          margin-right: 5px;
+          transition: 0.3s;
+      }
+      
+      .share-links a:hover {
+          background: var(--ztc-bg-bg-5);
+          color: #fff;
+      }
+  </style>
+</head>
+
+<body class="homepage2-body">
+    {% include 'components/loader.html' %}
+    {% include 'components/navbar.html' %}
+
+    <!--===== HERO AREA STARTS =======-->
+    <div class="hero-inner-section-area-sidebar">
+        <img src="{% static 'assets/img/all-images/hero/hero-img1.png' %}" alt="cuezoneinfra" class="hero-img1">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="hero-header-area text-center">
+                        <a href="{% url 'home' %}">Home <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                        </svg> Portfolio <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                        </svg> {{ project.title }}</a>
+                        <div class="space24"></div>
+                        <h1>Project Details</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--===== HERO AREA ENDS =======-->
+
+    <!--===== PROJECT DETAILS AREA STARTS =======-->
+    <div class="project-details-area sp1">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="project-detail-img">
+                        {% if project.main_image %}
+                        <img src="{% static project.main_image %}" alt="{{ project.title }}">
+                        {% else %}
+                        <img src="https://placehold.co/800x500?text=No+Image" alt="{{ project.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="space30"></div>
+                    <h2>{{ project.title }}</h2>
+                    <div class="space20"></div>
+                    <div class="project-description">
+                        {{ project.description|linebreaks }}
+                    </div>
+                    
+                    <!-- Share -->
+                    <div class="share-area">
+                        <span>Share:</span>
+                        <div class="share-links">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/intent/tweet?text={{ project.title|urlencode }}&url={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://api.whatsapp.com/send?text={{ project.title|urlencode }}%20{{ request.build_absolute_uri }}" class="m-0" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="project-info-box">
+                        <h3>Project Info</h3>
+                        <div class="space20"></div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">Category</span>
+                            <span class="info-value">{{ project.get_category_display }}</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Client</span>
+                            <span class="info-value">{{ project.client|default:"Confidential" }}</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">Location</span>
+                            <span class="info-value">{{ project.location }}</span>
+                        </div>
+
+                        {% if project.area %}
+                        <div class="info-item">
+                            <span class="info-label">Area</span>
+                            <span class="info-value">{{ project.area }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-value">{{ project.get_status_display }}</span>
+                        </div>
+
+                        {% if project.date_completed %}
+                        <div class="info-item">
+                            <span class="info-label">Completion Date</span>
+                            <span class="info-value">{{ project.date_completed|date:"F Y" }}</span>
+                        </div>
+                        {% endif %}
+                        
+                    </div>
+                    
+                    <div class="space30"></div>
+                    <div class="project-info-box text-center">
+                        <h3>Need something similar?</h3>
+                        <div class="space20"></div>
+                        <p>Contact us to discuss your construction requirements.</p>
+                        <div class="space20"></div>
+                        <a href="{% url 'contact' %}" class="theme-btn1">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--===== PROJECT DETAILS AREA ENDS =======-->
+
+    {% include 'components/footer.html' %}
+</body>
+</html>

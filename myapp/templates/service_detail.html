@@ -1,0 +1,412 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ service.title }} | Cuezone Infra</title>
+  {% include 'components/header.html' %}
+  <style>
+      /* Service Detail Custom Styles */
+      .service-sidebar {
+          background: #f9f9f9;
+          padding: 30px;
+          border-radius: 8px;
+          border: 1px solid #eee;
+      }
+      
+      .service-sidebar h3 {
+          margin-bottom: 20px;
+          font-size: 24px;
+          font-weight: 700;
+      }
+      
+      .sidebar-link {
+          display: flex;
+          align-items: center;
+          padding: 15px 20px;
+          background: #fff;
+          border-radius: 6px;
+          margin-bottom: 15px;
+          transition: all 0.3s ease;
+          border: 1px solid #f0f0f0;
+          color: #111;
+          text-decoration: none;
+      }
+      
+      .sidebar-link:hover, .sidebar-link.active {
+          background: var(--ztc-bg-bg-5);
+          color: #fff;
+          transform: translateX(5px);
+      }
+      
+      .sidebar-link i {
+          margin-right: 15px;
+          font-size: 18px;
+          width: 25px; 
+          text-align: center;
+      }
+
+      .service-content-area h2 {
+          font-size: 36px;
+          font-weight: 700;
+          margin-bottom: 20px;
+      }
+
+      .service-lead-text {
+          font-size: 18px;
+          color: #555;
+          line-height: 1.8;
+          font-weight: 500;
+          border-left: 4px solid #111;
+          padding-left: 20px;
+          margin-bottom: 30px;
+      }
+
+      .service-body-text {
+          line-height: 1.8;
+          color: #666;
+          margin-bottom: 40px;
+      }
+
+      .service-image-container {
+          margin-bottom: 30px;
+          border-radius: 10px;
+          overflow: hidden;
+      }
+      
+      .service-image-container img {
+          width: 100%;
+          height: auto;
+          display: block;
+          transition: transform 0.5s ease;
+      }
+
+      .service-image-container:hover img {
+          transform: scale(1.02);
+      }
+
+      .service-icon-large {
+           font-size: 60px;
+           color: #111;
+           margin-bottom: 20px;
+           display: inline-block;
+      }
+      
+      /* CTA Section */
+      .service-cta {
+          background: #111;
+          color: #fff;
+          padding: 40px;
+          border-radius: 10px;
+          text-align: center;
+          margin-top: 40px;
+      }
+      
+      .service-cta h3 {
+          color: #fff;
+          margin-bottom: 15px;
+      }
+      
+      .service-cta p {
+          color: #ccc;
+          margin-bottom: 25px;
+      }
+      
+      .cta-btn {
+          display: inline-block;
+          padding: 12px 30px;
+          background: #fff;
+          color: #111;
+          font-weight: 600;
+          border-radius: 5px;
+          text-decoration: none;
+          transition: all 0.3s;
+      }
+      
+      .cta-btn:hover {
+          background: #eee;
+          transform: translateY(-2px);
+      }
+
+      /* Social Share */
+      .share-area {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin-top: 30px;
+          padding-top: 20px;
+          border-top: 1px solid #eee;
+      }
+      
+      .share-area span {
+          font-weight: 600;
+          color: #111;
+      }
+      
+      .share-links a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 35px;
+          height: 35px;
+          background: #f4f4f4;
+          color: #111;
+          border-radius: 50%;
+          margin-right: 5px;
+          transition: 0.3s;
+      }
+      
+      .share-links a:hover {
+          background: #111;
+          color: #fff;
+      }
+
+      @media (max-width: 991px) {
+          .service-sidebar {
+              margin-bottom: 40px;
+          }
+          .service-content-area.pl-lg-4 {
+              padding-left: 0 !important;
+          }
+      }
+
+      /* Bottom Sheet Styles */
+      .mobile-service-trigger {
+          display: none;
+          width: 100%;
+          padding: 15px;
+          background: var(--ztc-text-text-5);
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-weight: 600;
+          margin-bottom: 30px;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 16px;
+      }
+
+      @media (max-width: 991px) {
+          .mobile-service-trigger {
+              display: flex;
+          }
+      }
+
+      .sheet-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0,0,0,0.5);
+          z-index: 9998;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+      }
+
+      .sheet-overlay.active {
+          opacity: 1;
+          visibility: visible;
+      }
+
+      .services-bottom-sheet {
+          position: fixed;
+          bottom: -100%;
+          left: 0;
+          width: 100%;
+          background: white;
+          z-index: 9999;
+          border-radius: 20px 20px 0 0;
+          padding: 24px;
+          box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
+          transition: bottom 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+          max-height: 80vh;
+          display: flex;
+          flex-direction: column;
+      }
+
+      .services-bottom-sheet.active {
+          bottom: 0;
+      }
+
+      .sheet-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+          padding-bottom: 15px;
+          border-bottom: 1px solid #eee;
+      }
+
+      .sheet-header h3 {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 700;
+      }
+
+      .close-sheet {
+          background: none;
+          border: none;
+          font-size: 24px;
+          color: #555;
+          padding: 5px;
+      }
+
+      .sheet-content {
+          overflow-y: auto;
+          flex: 1;
+      }
+
+      .sheet-link,
+      .sheet-link:visited,
+      .sheet-link:active,
+      .sheet-link:focus {
+          display: flex;
+          align-items: center;
+          padding: 15px 0;
+          border-bottom: 1px solid #f5f5f5;
+          color: #111;
+          text-decoration: none !important;
+          font-weight: 500;
+          font-size: 16px;
+      }
+
+      .sheet-link i {
+          width: 30px;
+          color: var(--ztc-text-text-5);
+          font-size: 18px;
+      }
+
+      .sheet-link.active,
+      .sheet-link:hover {
+          color: var(--ztc-text-text-5) !important;
+          font-weight: 700;
+      }
+
+  </style>
+</head>
+
+<body class="homepage2-body" style="overflow: inherit;">
+    {% include 'components/loader.html' %}
+    {% include 'components/navbar.html' %}
+
+    <!--===== HERO AREA STARTS =======-->
+    <div class="hero-inner-section-area-sidebar">
+        <img src="{% if service.main_image %}{{ service.main_image.url }}{% else %}https://placehold.co/700x400?text={{ service.title }}{% endif %}" alt="cuezoneinfra" class="hero-img1">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="hero-header-area text-center">
+                        <a href="{% url 'home' %}">Home <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                        </svg> Services <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+                        </svg> {{ service.title }}</a>
+                        <div class="space24"></div>
+                        <h1>{{ service.title }}</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--===== HERO AREA ENDS =======-->
+
+    <!--===== SERVICE DETAILS AREA STARTS =======-->
+    <div class="blog-inner-section sp1">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-4 d-none d-lg-block">
+                    <div class="service-sidebar">
+                         <h3>Our Services</h3>
+                         <div class="service-list">
+                            {% for s in services %}
+                                <a href="{% url 'service-detail' s.slug %}" class="sidebar-link {% if s.id == service.id %}active{% endif %}">
+                                    <i class="fa-solid fa-{{ s.icon }}"></i>
+                                    {{ s.title }}
+                                </a>
+                            {% endfor %}
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-8">
+                     <!-- Mobile Trigger Button -->
+                     <button class="mobile-service-trigger" onclick="openBottomSheet()">
+                        <span><i class="fa-solid fa-list-ul me-2"></i> All Services</span>
+                        <i class="fa-solid fa-chevron-up"></i>
+                     </button>
+
+                     <div class="service-content-area pl-lg-4">
+                         <div class="service-image-container">
+                                {% if service.main_image %}
+                                    <img src="{{ service.main_image.url }}" alt="{{ service.title }}">
+                                {% else %}
+                                    <img src="https://placehold.co/700x400" alt="{{ service.title }}">
+                                {% endif %}
+                         </div>
+                         
+                         <h2>{{ service.title }}</h2>
+                         
+                         <div class="service-lead-text">
+                             {{ service.short_description }}
+                         </div>
+                         
+                         <div class="service-content">
+                             {{ service.description|linebreaks }}
+                         </div>
+
+
+                         <!-- Share -->
+                         <div class="share-area">
+                             <span>Share:</span>
+                             <div class="share-links">
+                                 <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                                 <a href="https://twitter.com/intent/tweet?text={{ service.title|urlencode }}&url={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                                 <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                                 <a href="https://api.whatsapp.com/send?text={{ service.title|urlencode }}%20{{ request.build_absolute_uri }}" class="m-0" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--===== SERVICE DETAILS AREA ENDS =======-->
+
+    {% include 'components/footer.html' %}
+
+    <!-- Bottom Sheet Markup -->
+    <div class="sheet-overlay" onclick="closeBottomSheet()"></div>
+    <div class="services-bottom-sheet">
+        <div class="sheet-header">
+            <h3>Select Service</h3>
+            <button class="close-sheet" onclick="closeBottomSheet()">&times;</button>
+        </div>
+        <div class="sheet-content">
+            {% for s in services %}
+                <a href="{% url 'service-detail' s.slug %}" class="sheet-link {% if s.id == service.id %}active{% endif %}">
+                    <i class="fa-solid fa-{{ s.icon }}"></i>
+                    {{ s.title }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function openBottomSheet() {
+            document.querySelector('.services-bottom-sheet').classList.add('active');
+            document.querySelector('.sheet-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBottomSheet() {
+            document.querySelector('.services-bottom-sheet').classList.remove('active');
+            document.querySelector('.sheet-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+
+</body>
+</html>

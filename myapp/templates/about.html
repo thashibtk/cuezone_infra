@@ -1,0 +1,733 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>About Cuezone Infra | Trusted Construction Company in Kochi</title>
+  <style>
+    .hero-subtitle{
+      color: var(--ztc-text-text-1);
+    }
+
+    .mission-section-area {
+      overflow-x: hidden; /* safety net */
+    }
+
+    .mission-image-wrapper {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .mission-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      max-height: 550px;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Prevent any theme rule from breaking grid */
+    .mission-section-area .row {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .mission-section-area [class*="col-"] {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .profile-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--ztc-bg-bg-5);   /* change brand color if needed */
+      color: var(--ztc-text-text-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+
+  </style>
+  {% include 'components/header.html' %}
+</head>
+
+<body class="homepage2-body" style="overflow: inherit;">
+
+  {% include 'components/loader.html' %}
+
+  {% include 'components/navbar.html' %}
+
+  <!--===== HERO AREA STARTS =======-->
+  <div class="hero-inner-section-area-sidebar">
+    <img src="{% static 'assets/img/all-images/hero/abouthero.webp' %}" 
+        alt="Cuezone Infra Pvt Ltd – Infrastructure Construction Company" 
+        class="hero-img1">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="hero-header-area text-center">
+
+            <!-- Breadcrumb -->
+            <a href="{% url 'home' %}" class="breadcrumb">
+              Home
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/>
+              </svg>
+              About Us
+            </a>
+
+            <div class="space24"></div>
+
+            <!-- Page Title -->
+            <h1>About Cuezone Infra Pvt Ltd</h1>
+
+            <!-- Subtitle / Tagline -->
+            <p class="hero-subtitle">
+              Delivering high-quality civil and infrastructure projects with precision, safety,
+              and engineering excellence.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--===== HERO AREA ENDS =======-->
+
+  <!--===== ABOUT AREA STARTS =======-->
+  <div class="about1-section-area sp1">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="col-lg-6">
+          <div class="about-images-area">
+            <div class="img2 image-anime reveal">
+              <img src="{% static 'assets/img/all-images/about/about-civil-construction.webp' %}" alt="Cuezone Infra Project">
+            </div>
+            <div class="img1 image-anime reveal">
+              <img src="{% static 'assets/img/all-images/about/about-commercial-industrial.webp' %}" alt="Cuezone Infra Construction">
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-1"></div>
+
+        <div class="col-lg-5">
+          <div class="about-heading heading1">
+            <h5 data-aos="fade-left" data-aos-duration="800">About Cuezone Infra</h5>
+            <div class="space20"></div>
+
+            <h2 class="text-anime-style-3">
+              Building Reliable Infrastructure with Precision
+            </h2>
+
+            <div class="space18"></div>
+
+            <p data-aos="fade-left" data-aos-duration="900">
+              Cuezone Infra Pvt Ltd is a Kochi-based civil and infrastructure
+              construction company established in 2021. We undertake civil,
+              structural, commercial, industrial, and selective residential
+              projects with a strong focus on safety, quality, and disciplined execution.
+            </p>
+
+            <div class="space32"></div>
+
+            <!-- COUNTERS (REALISTIC) -->
+            <div class="counter-boxes" data-aos="fade-left" data-aos-duration="1000">
+              <div class="row">
+
+                <div class="col-lg-4 col-md-4 col-6">
+                  <div class="counter-boxarea text-center">
+                    <h2><span class="counter">35</span>+</h2>
+                    <div class="space12"></div>
+                    <p>Projects Executed</p>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-6">
+                  <div class="counter-boxarea text-center">
+                    <h2><span class="counter">25</span>+</h2>
+                    <div class="space12"></div>
+                    <p>Clients & Partners</p>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-6">
+                  <div class="space20 d-md-none d-block"></div>
+                  <div class="counter-boxarea text-center">
+                    <h2><span class="counter">100</span>%</h2>
+                    <div class="space12"></div>
+                    <p>Quality & Safety Focus</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="space32"></div>
+
+            <div class="btn-area1">
+              <a href="{% url 'portfolio' %}" class="theme-btn3">
+                View Our Projects
+                <span class="arrow1">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    width="24" height="24" fill="currentColor">
+                    <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                  </svg>
+                </span>
+                <span class="arrow2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    width="24" height="24" fill="currentColor">
+                    <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!--===== ABOUT AREA ENDS =======-->
+
+
+  <!--===== OTHERS AREA STARTS =======-->
+  <div class="mission-section-area sp1"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg1.webp' %});
+    background-size: cover;">
+
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-6 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h5>Our Purpose</h5>
+            <div class="space20"></div>
+            <h2>Mission & Vision</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Changed: Removed flex-column-reverse to ensure Image (order-1) appears first on mobile -->
+      <div class="row align-items-stretch flex-lg-row">
+
+        <!-- Content Column - Order last on mobile, first on desktop -->
+        <div class="col-lg-7 d-flex order-2 order-lg-1">
+          <div class="vission-mission-box">
+
+            <h3>Commitment to Engineering Excellence</h3>
+            <div class="space24"></div>
+
+            <p>
+              Cuezone Infra is committed to delivering dependable civil and
+              infrastructure construction solutions through strong engineering,
+              disciplined execution, and strict adherence to safety and quality standards.
+            </p>
+
+            <div class="space24"></div>
+
+            <h4>Our Mission</h4>
+            <div class="space16"></div>
+
+            <p>
+              To execute civil, infrastructure, and construction projects with
+              transparency, technical integrity, and on-time delivery while meeting
+              client and statutory requirements.
+            </p>
+
+            <div class="space24"></div>
+
+            <h4>Our Vision</h4>
+            <div class="space16"></div>
+
+            <p>
+              To become a trusted infrastructure and construction partner recognized
+              for quality execution, safety compliance, and ethical practices across Kerala.
+            </p>
+
+          </div>
+        </div>
+
+        <!-- Image Column - Order first on mobile, last on desktop -->
+        <div class="col-lg-5 d-flex order-1 order-lg-2 mb-4 mb-lg-0">
+          <div class="mission-image-wrapper">
+            <img src="{% static 'assets/img/all-images/about/mission-engineering-supervision.webp' %}"
+                 alt="Cuezone Infra Project" 
+                 class="img-fluid rounded shadow">
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  <!--===== OTHERS AREA ENDS =======-->
+
+
+  <!--===== ABOUT AREA STARTS =======-->
+  <div class="about2-section-area sp1">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="about-images-area">
+            <div class="row align-items-center">
+              <div class="col-lg-6 col-md-6 col-6">
+                <div class="img2 image-anime reveal">
+                  <img src="{% static 'assets/img/all-images/about/build.webp' %}" alt="cuezoneinfra">
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-6 col-6">
+                <div class="img1 image-anime reveal">
+                  <img src="{% static 'assets/img/all-images/about/resident.webp' %}" alt="cuezoneinfra">
+                </div>
+                <div class="space30 d-md-block d-none"></div>
+                <div class="space16 d-md-none d-block"></div>
+                <div class="img1 image-anime reveal">
+                  <img src="{% static 'assets/img/all-images/about/factory.webp' %}" alt="cuezoneinfra">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="about-heading heading1">
+
+            <h5 data-aos="fade-left" data-aos-duration="800">Why Choose Us</h5>
+            <div class="space20"></div>
+
+            <h2 class="text-anime-style-3">
+              Engineering-Driven Construction Solutions
+            </h2>
+
+            <div class="space18"></div>
+
+            <p data-aos="fade-left" data-aos-duration="900">
+              Cuezone Infra delivers civil and infrastructure projects through
+              experienced engineering teams, structured execution, and transparent
+              coordination from planning to completion.
+            </p>
+
+            <div class="accordion" id="accordionExample">
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne"
+                    aria-expanded="true"
+                    aria-controls="collapseOne">
+                    Engineering Expertise
+                  </button>
+                </h2>
+
+                <div id="collapseOne" class="accordion-collapse collapse show"
+                  data-bs-parent="#accordionExample">
+                  <div class="accordion-body">
+                    <p>
+                      Our projects are executed by experienced engineers following approved
+                      designs, specifications, and proven construction practices.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo"
+                    aria-expanded="false"
+                    aria-controls="collapseTwo">
+                    Quality & Safety Standards
+                  </button>
+                </h2>
+
+                <div id="collapseTwo" class="accordion-collapse collapse"
+                  data-bs-parent="#accordionExample">
+                  <div class="accordion-body">
+                    <p>
+                      Our projects are executed by experienced engineers following approved
+                      designs, specifications, and proven construction practices.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree"
+                    aria-expanded="false"
+                    aria-controls="collapseThree">
+                    Commitment to Timely Delivery
+                  </button>
+                </h2>
+
+                <div id="collapseThree" class="accordion-collapse collapse"
+                  data-bs-parent="#accordionExample">
+                  <div class="accordion-body">
+                    <p>
+                      Clear planning, resource coordination, and supervision enable us to
+                      deliver projects within committed timelines.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="space32"></div>
+
+            <div class="btn-area1">
+              <a href="{% url 'portfolio' %}" class="theme-btn3">
+                View Our Projects
+                <span class="arrow1">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    width="24" height="24" fill="currentColor">
+                    <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                  </svg>
+                </span>
+                <span class="arrow2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    width="24" height="24" fill="currentColor">
+                    <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== ABOUT AREA ENDS =======-->
+
+  <!--===== OTHERS AREA STARTS =======-->
+  <div class="offer1-section-area sp1"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg1.webp' %});
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;">
+
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-7 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h5>What We Offer</h5>
+            <div class="space20"></div>
+            <h2>End-to-End Civil & Infrastructure Construction Solutions</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+
+        <div class="col-lg-4">
+          <div class="img1 h-100">
+            <img src="{% static 'assets/img/all-images/about/services-civil-infrastructure.webp' %}"
+                alt="Cuezone Infra Construction Services" class="h-100 w-100 object-fit-cover rounded">
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row g-4"> <!-- Added g-4 for consistent spacing -->
+
+            <!-- Service 1 -->
+            <div class="col-lg-6 col-md-6 d-flex">
+              <div class="offer-boxarea d-flex flex-column h-100 w-100 bg-white rounded shadow-sm p-4">
+                <div class="icons">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 21H5C4.44772 21 4 20.5523 4 20V11L1 11L11.3273 1.6115C11.7087 1.26475 12.2913 1.26475 12.6727 1.6115L23 11L20 11V20C20 20.5523 19.5523 21 19 21Z"></path>
+                  </svg>
+                </div>
+
+                <div class="space24"></div>
+
+                <div class="content d-flex flex-column flex-grow-1">
+                  <a href="{% url 'services' %}" class="h5 text-decoration-none text-dark fw-bold">Civil & Structural Construction</a>
+                  <div class="space16"></div>
+                  <p class="flex-grow-1 mb-0 text-secondary">
+                    Execution of RCC structures, foundations, piling,
+                    and structural works for residential, commercial,
+                    and infrastructure projects.
+                  </p>
+                  <div class="space24"></div>
+                  <a href="{% url 'services' %}" class="readmore text-decoration-none mt-auto align-self-start">
+                    learn more
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path d="M13.0508 12.361L7.39395 18.0179L5.97974 16.6037L11.6366 10.9468L6.68684 5.99707H18.0006V17.3108L13.0508 12.361Z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="col-lg-6 col-md-6 d-flex">
+              <div class="offer-boxarea d-flex flex-column h-100 w-100 bg-white rounded shadow-sm p-4">
+                <div class="icons">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 21H20V19H18V3H6V19H4V21ZM8 5H10V7H8V5ZM8 9H10V11H8V9ZM8 13H10V15H8V13ZM14 5H16V7H14V5ZM14 9H16V11H14V9ZM14 13H16V15H14V13Z"/>
+                  </svg>
+                </div>
+
+                <div class="space24"></div>
+
+                <div class="content d-flex flex-column flex-grow-1">
+                  <a href="{% url 'services' %}" class="h5 text-decoration-none text-dark fw-bold">Infrastructure & Public Works</a>
+                  <div class="space16"></div>
+                  <p class="flex-grow-1 mb-0 text-secondary">
+                    Roads, drainage, culverts, utility works, and
+                    supporting infrastructure for public and industrial projects.
+                  </p>
+                  <div class="space24"></div>
+                  <a href="{% url 'services' %}" class="readmore text-decoration-none mt-auto align-self-start">
+                    learn more
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path d="M13.0508 12.361L7.39395 18.0179L5.97974 16.6037L11.6366 10.9468L6.68684 5.99707H18.0006V17.3108L13.0508 12.361Z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="col-lg-6 col-md-6 d-flex">
+              <div class="offer-boxarea d-flex flex-column h-100 w-100 bg-white rounded shadow-sm p-4">
+                <div class="icons">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 7.5L16.5 3L14 5.5L18.5 10L21 7.5ZM13 6.5L4 15.5V20H8.5L17.5 11L13 6.5Z"/>
+                  </svg>
+                </div>
+
+                <div class="space24"></div>
+
+                <div class="content d-flex flex-column flex-grow-1">
+                  <a href="{% url 'services' %}" class="h5 text-decoration-none text-dark fw-bold">Commercial & Industrial Construction</a>
+                  <div class="space16"></div>
+                  <p class="flex-grow-1 mb-0 text-secondary">
+                    Construction of offices, industrial facilities,
+                    warehouses, and utility structures with safety compliance.
+                  </p>
+                  <div class="space24"></div>
+                  <a href="{% url 'services' %}" class="readmore text-decoration-none mt-auto align-self-start">
+                    learn more
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path d="M13.0508 12.361L7.39395 18.0179L5.97974 16.6037L11.6366 10.9468L6.68684 5.99707H18.0006V17.3108L13.0508 12.361Z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="col-lg-6 col-md-6 d-flex">
+              <div class="offer-boxarea d-flex flex-column h-100 w-100 bg-white rounded shadow-sm p-4">
+                <div class="icons">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 4H20V6H4V4ZM4 8H14V10H4V8ZM4 12H20V14H4V12ZM4 16H14V18H4V16Z"/>
+                  </svg>
+                </div>
+
+                <div class="space24"></div>
+
+                <div class="content d-flex flex-column flex-grow-1">
+                  <a href="{% url 'services' %}" class="h5 text-decoration-none text-dark fw-bold">EPC & Project Management</a>
+                  <div class="space16"></div>
+                  <p class="flex-grow-1 mb-0 text-secondary">
+                    Engineering, procurement, execution, scheduling,
+                    cost control, and quality management under a single framework.
+                  </p>
+                  <div class="space24"></div>
+                  <a href="{% url 'services' %}" class="readmore text-decoration-none mt-auto align-self-start">
+                    learn more
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path d="M13.0508 12.361L7.39395 18.0179L5.97974 16.6037L11.6366 10.9468L6.68684 5.99707H18.0006V17.3108L13.0508 12.361Z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!--===== OTHERS AREA ENDS =======-->
+
+  <!--===== OUR CLIENTS AREA STARTS =======-->
+  <div class="clients-logo-section"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg1.webp' %});
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;">
+
+    <div class="container">
+
+      <!-- Heading -->
+      <div class="row">
+        <div class="col-lg-12 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h5>Our Clients</h5>
+            <div class="space20"></div>
+            <h2>Trusted by Leading Organizations</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Slider -->
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="clients-logo-slider owl-carousel owl-theme">
+              <!-- Logo 1 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/irel.png' %}" alt="IREL India Limited">
+                </div>
+              </div>
+
+              <!-- Logo 2 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/gail.png' %}" alt="GAIL India Limited">
+                </div>
+              </div>
+
+              <!-- Logo 3 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/cochinship.png' %}" alt="Cochin Shipyard Limited">
+                </div>
+              </div>
+
+              <!-- Logo 4 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/bpcl.png' %}" alt="BPCL">
+                </div>
+              </div>
+              
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== OUR CLIENTS AREA ENDS =======-->
+  
+
+
+
+  <!--===== TESTIMONIAL AREA STARTS =======-->
+  <div class="testimonial1-section-area sp1"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg1.webp' %});
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;">
+
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="testimonial-header space-margin60 heading1">
+            <h5 data-aos="fade-left" data-aos-duration="800">Client Feedback</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">Trusted by Clients & Partners</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="testimonialmain-slider">
+            <div class="row align-items-stretch">
+
+              <div class="col-lg-5">
+                <div class="images-area2 slider2">
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi1.webp' %}" alt="Client Project">
+                  </div>
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi2.webp' %}" alt="Construction Work">
+                  </div>
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi3.webp' %}" alt="Completed Building">
+                  </div>
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi4.webp' %}" alt="Interior Finish">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="testimonial-slider-area slider1">
+
+                  {% for testimonial in testimonials %}
+                  <div class="testimonial-box">
+                    <img src="{% static 'assets/img/icons/quoto-icon1.svg' %}" alt="quote">
+                    <div class="space16"></div>
+                    <p>
+                      {{ testimonial.review }}
+                    </p>
+                    <div class="space32"></div>
+                    <div class="test-images">
+                      <div class="auhtor-area">
+                        <div class="img1 profile-avatar">
+                          {{ testimonial.name|first|upper }}
+                        </div>
+
+                        <div class="text">
+                          <a href="#">{{ testimonial.name }}</a>
+                          <div class="space10"></div>
+                          <p>{{ testimonial.client_description }}</p>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+
+                </div>
+
+                <div class="testimonial-arrows">
+                  <div class="prev-arrow">
+                    <button><i class="fa-solid fa-angle-left"></i></button>
+                  </div>
+                  <div class="next-arrow">
+                    <button><i class="fa-solid fa-angle-right"></i></button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== TESTIMONIAL AREA ENDS =======-->
+
+  {% include 'components/footer.html' %}
+
+</body>
+
+</html>

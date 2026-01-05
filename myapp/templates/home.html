@@ -1,0 +1,1183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Cuezone Infra | Construction & Building Contractors in Kochi</title>
+  <style>
+    /* ===== SERVICES SECTION ===== */
+      .service2-section-area {
+        background-color: #f8f9fb;
+        padding: 100px 0;
+      }
+
+
+      .service2-section-area .heading1 h2 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1c1c1c;
+        line-height: 1.3;
+      }
+
+      /* ===== SERVICE CARD ===== */
+      .service-boxarea {
+        background: #ffffff;
+        padding: 40px 30px;
+        border-radius: 14px;
+        text-align: center;
+        height: 100%;
+        transition: all 0.35s ease;
+        position: relative;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+      }
+
+      .service-boxarea:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      }
+
+      /* ===== ICON ===== */
+      .service-boxarea .icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        background-color: var(--ztc-bg-bg-4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .service-boxarea .icon {
+        font-size: 42px;
+        color: var(--ztc-text-text-1);
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .service-boxarea:hover .icon {
+        transform: translateY(-6px) scale(1.1);
+      }
+
+
+      /* ===== CONTENT ===== */
+      .service-boxarea .content h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1c1c1c;
+        margin-bottom: 12px;
+      }
+
+      .service-boxarea .content p {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #555;
+        margin: 0;
+      }
+
+      /* ===== GRID SPACING ===== */
+      .service2-section-area .row > div {
+        margin-bottom: 30px;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 991px) {
+        .service2-section-area {
+          padding: 70px 0;
+        }
+
+        .service2-section-area .heading1 h2 {
+          font-size: 30px;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .service-boxarea {
+          padding: 35px 25px;
+        }
+
+        .service-boxarea .content h3 {
+          font-size: 18px;
+        }
+      }
+
+      
+    /* ===== PROCESS CARD ===== */  
+    .process-card {
+        background: #ffffff;
+        padding: 45px 30px;
+        border-radius: 14px;
+        height: 100%;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+        transition: all 0.35s ease;
+        position: relative;
+      }
+
+      .process-card i {
+        font-size: 36px;
+        color: var(--theme-color);
+        margin-bottom: 15px;
+        display: inline-block;
+        transition: transform 0.35s ease, color 0.35s ease;
+      }
+
+      .process-card .step-number {
+        display: block;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #999;
+        transition: color 0.35s ease;
+      }
+
+      .process-card h4 {
+        margin-bottom: 12px;
+      }
+
+      .process-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      }
+
+      .process-card:hover i {
+        transform: scale(1.15);
+        color: #000;
+      }
+
+      .process-card:hover .step-number {
+        color: var(--theme-color);
+      }
+
+
+      .mainbtn{
+        background-color: var(--ztc-bg-bg-5) !important;
+      }
+      .mainbtn:hover{
+        background-color: var(--ztc-text-text-5) !important;
+      }
+
+      .profile-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--ztc-bg-bg-5);   /* change brand color if needed */
+        color: var(--ztc-text-text-1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+
+
+  </style>
+
+  {% include 'components/header.html' %}
+</head>
+
+<body class="homepage2-body">
+  {% include 'components/loader.html' %}
+
+  {% include 'components/navbar.html' %}
+
+  <!--===== HERO AREA STARTS =======-->
+  <div class="hero2-slider-sectionarea">
+    <div class="hero2-slider-area">
+      <img src="{% static 'assets/img/elements/elements1.png' %}" alt="cuezoneinfra" class="elements1">
+      <img src="{% static 'assets/img/elements/elements2.png' %}" alt="cuezoneinfra" class="elements2">
+      <img src="{% static 'assets/img/all-images/hero/hero-1a.webp' %}" alt="cuezoneinfra" class="hero2-img1">
+      <div class="img1">
+        <img src="{% static 'assets/img/all-images/hero/hero-1.webp' %}" alt="cuezoneinfra">
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="hero2-header">
+              <h5>Reliable Civil & Infrastructure Contractors</h5>
+              <div class="space20"></div>
+              <h1 class="fs-1">Building Structures That Stand the Test of Time</h1>
+              <div class="space20"></div>
+              <div class="btn-area1">
+                <a href="{% url 'contact' %}" class="theme-btn3">Get a Free Consultation <span class="arrow1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg></span><span class="arrow2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero2-slider-area">
+      <img src="{% static 'assets/img/elements/elements1.png' %}" alt="cuezoneinfra" class="elements1">
+      <img src="{% static 'assets/img/elements/elements2.png' %}" alt="cuezoneinfra" class="elements2">
+      <img src="{% static 'assets/img/all-images/hero/hero-2a.webp' %}" alt="cuezoneinfra" class="hero2-img1">
+      <div class="img1">
+        <img src="{% static 'assets/img/all-images/hero/hero-2.webp' %}" alt="cuezoneinfra">
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="hero2-header">
+              <h5>Civil, Commercial & Residential Construction</h5>
+              <div class="space20"></div>
+              <h1 class="fs-1">Quality Construction with Disciplined Execution</h1>
+              <div class="space20"></div>
+              <div class="btn-area1">
+                <a href="{% url 'portfolio' %}" class="theme-btn3">View Our Completed Projects <span class="arrow1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg></span><span class="arrow2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero2-slider-area">
+      <img src="{% static 'assets/img/elements/elements1.png' %}" alt="cuezoneinfra" class="elements1">
+      <img src="{% static 'assets/img/elements/elements2.png' %}" alt="cuezoneinfra" class="elements2">
+      <img src="{% static 'assets/img/all-images/hero/hero-3a.webp' %}" alt="cuezoneinfra" class="hero2-img1">
+      <div class="img1">
+        <img src="{% static 'assets/img/all-images/hero/hero-3.webp' %}" alt="cuezoneinfra">
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="hero2-header">
+              <h5>Engineering. Execution. Excellence.</h5>
+              <div class="space20"></div>
+              <h1 class="fs-1">From Planning to Project Completion</h1>
+              <div class="space20"></div>
+              <div class="btn-area1">
+                <a href="tel:+919995880884" class="theme-btn3">Call +91 99958 80884 
+                  <span class="arrow1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg></span><span class="arrow2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero2-small-img">
+    <div class="img1">
+      <img src="{% static 'assets/img/all-images/hero/hero-1b.webp' %}" alt="cuezoneinfra">
+    </div>
+
+    <div class="img1">
+      <img src="{% static 'assets/img/all-images/hero/hero-2b.webp' %}" alt="cuezoneinfra">
+    </div>
+
+    <div class="img1">
+      <img src="{% static 'assets/img/all-images/hero/hero-3b.webp' %}" alt="cuezoneinfra">
+    </div>
+
+    <div class="img1">
+      <img src="{% static 'assets/img/all-images/hero/hero-4b.webp' %}" alt="cuezoneinfra">
+    </div>
+  </div>
+  <!--===== HERO AREA ENDS =======-->
+
+  <!--===== ABOUT AREA STARTS =======-->
+  <div class="about2-section-area sp1">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="about-images-area">
+            <div class="row align-items-center">
+              <div class="col-lg-6 col-md-6 col-6">
+                <div class="img2 image-anime reveal">
+                  <img src="{% static 'assets/img/all-images/about/build.webp' %}" alt="cuezoneinfra">
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-6 col-6">
+                <div class="img1 image-anime reveal">
+                  <img src="{% static 'assets/img/all-images/about/resident.webp' %}" alt="cuezoneinfra">
+                </div>
+                <div class="space30 d-md-block d-none"></div>
+                <div class="space16 d-md-none d-block"></div>
+                <div class="img1 image-anime reveal">
+                  <img src="{% static 'assets/img/all-images/about/factory.webp' %}" alt="cuezoneinfra">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="about-heading heading1">
+            <h5 data-aos="fade-left" data-aos-duration="800">About Cuezone Infra</h5>
+            <div class="space20"></div>
+
+            <h2 class="text-anime-style-3">
+              Strong Engineering. Reliable Construction.
+            </h2>
+
+            <div class="space18"></div>
+
+            <p data-aos="fade-left" data-aos-duration="900">
+              Cuezone Infra Pvt Ltd is a Kochi-based civil and infrastructure construction
+              company established in 2021. We deliver structural, commercial, industrial,
+              and residential construction projects with a strong focus on safety, quality,
+              and timely execution.
+            </p>
+
+            <div class="space32"></div>
+
+            <!-- COUNTERS (REALISTIC) -->
+            <div class="counter-boxes" data-aos="fade-left" data-aos-duration="1000">
+              <div class="row">
+
+                <div class="col-lg-4 col-md-4 col-6">
+                  <div class="counter-boxarea text-center">
+                    <h2><span class="counter">35</span>+</h2>
+                    <div class="space12"></div>
+                    <p>Projects Executed</p>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-6">
+                  <div class="counter-boxarea text-center">
+                    <h2><span class="counter">25</span>+</h2>
+                    <div class="space12"></div>
+                    <p>Clients & Partners</p>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-6">
+                  <div class="space20 d-md-none d-block"></div>
+                  <div class="counter-boxarea text-center">
+                    <h2><span class="counter">100</span>%</h2>
+                    <div class="space12"></div>
+                    <p>Quality & Safety Focus</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="space32"></div>
+
+            <div class="btn-area1">
+              <a href="{% url 'portfolio' %}" class="theme-btn3">
+                View Our Projects
+                <span class="arrow1">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    width="24" height="24" fill="currentColor">
+                    <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                  </svg>
+                </span>
+                <span class="arrow2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    width="24" height="24" fill="currentColor">
+                    <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== ABOUT AREA ENDS =======-->
+  
+  <!--===== OUR CLIENTS AREA STARTS =======-->
+  <div class="clients-logo-section pt-3 pb-3">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="clients-logo-slider owl-carousel owl-theme">
+              <!-- Logo 1 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/irel.png' %}" alt="IREL India Limited">
+                </div>
+              </div>
+
+              <!-- Logo 2 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/gail.png' %}" alt="GAIL India Limited">
+                </div>
+              </div>
+
+              <!-- Logo 3 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/cochinship.png' %}" alt="Cochin Shipyard Limited">
+                </div>
+              </div>
+
+              <!-- Logo 4 -->
+              <div class="client-logo-item">
+                <div class="client-logo">
+                  <img src="{% static 'assets/img/all-images/clients/bpcl.png' %}" alt="BPCL">
+                </div>
+              </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== OUR CLIENTS AREA ENDS =======-->
+
+  <!--===== SERVICES AREA STARTS =======-->
+  <div class="service2-section-area sp2">
+    <div class="container">
+
+      <!-- Section Heading -->
+      <div class="row">
+        <div class="col-lg-12 m-auto">
+          <div class="heading1 text-center space-margin60">
+            <h5 data-aos="fade-up" data-aos-duration="800">Our Services</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">
+              Civil, Infrastructure & EPC Construction Services
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="row">
+
+        <!-- Service 1 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800">
+          <div class="service-boxarea text-center">
+            <div class="icon">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div class="content">
+              <h3>Civil & Structural Construction</h3>
+              <p>
+                RCC framed structures, foundations, piling, retaining walls,
+                and structural works for residential, commercial, and
+                infrastructure projects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="900">
+          <div class="service-boxarea text-center">
+            <div class="icon">
+              <i class="fa-solid fa-road"></i>
+            </div>
+            <div class="content">
+              <h3>Infrastructure Development</h3>
+              <p>
+                Roads, drainage, culverts, underpasses, and public
+                infrastructure works executed with safety and quality compliance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="1000">
+          <div class="service-boxarea text-center">
+            <div class="icon">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <div class="content">
+              <h3>Commercial & Industrial Construction</h3>
+              <p>
+                Office buildings, industrial facilities, warehouses,
+                and utility structures built for durability and efficiency.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="1100">
+          <div class="service-boxarea text-center">
+            <div class="icon">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <div class="content">
+              <h3>EPC & Project Management</h3>
+              <p>
+                Engineering, procurement, construction, scheduling,
+                cost control, quality assurance, and safety management.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="1200">
+          <div class="service-boxarea text-center">
+            <div class="icon">
+              <i class="fa-solid fa-landmark"></i>
+            </div>
+            <div class="content">
+              <h3>Government & PSU Projects</h3>
+              <p>
+                Execution of PWD, PSU, municipal, and public sector works
+                in compliance with statutory and tender requirements.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="1300">
+          <div class="service-boxarea text-center">
+            <div class="icon">
+              <i class="fa-solid fa-house-circle-check"></i>
+            </div>
+            <div class="content">
+              <h3>Residential & Turnkey Projects</h3>
+              <p>
+                Villas, apartments, staff quarters, and turnkey construction
+                with single-point responsibility from design to handover.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  <!--===== SERVICES AREA ENDS =======-->
+
+
+  <!--===== ITEMS AREA STARTS =======-->
+  <div class="items2-section-area sp1"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg2.webp' %});
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;">
+
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-12 m-auto">
+          <div class="item-header heading1 text-center space-margin60">
+            <h5>Project Highlights</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">Selected Construction Works</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="items-images-area d-none d-lg-block">
+          <div class="row">
+
+            <!-- LEFT IMAGES -->
+            <div class="col-lg-5">
+              <div class="images-area">
+                {% for project in featured_projects %}
+                  {% if project.main_image %}
+                  <div class="img1 image-anime">
+                    <img src="{{ project.main_image.url }}" alt="{{ project.title }}">
+                  </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- RIGHT CONTENT SLIDER -->
+            <div class="col-lg-7">
+              <div class="slider-content-area">
+
+                {% for project in featured_projects %}
+                <div class="items-content-area">
+
+                  <!-- STATUS + CATEGORY -->
+                  <div class="category-list">
+                    <ul>
+                      <li><a href="{% url 'project-detail' project.slug %}">{{ project.get_status_display }}</a></li>
+                      <li><a href="{% url 'project-detail' project.slug %}">{{ project.get_category_display }}</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="content-area">
+                    <div class="space24"></div>
+
+                    <a href="{% url 'project-detail' project.slug %}">
+                      {{ project.title }}
+                    </a>
+
+                    <div class="space20"></div>
+
+                    <!-- LOCATION -->
+                    <p>
+                      <i class="fa-solid fa-location-dot"></i>
+                      {{ project.location }}
+                    </p>
+
+                    <div class="space24"></div>
+
+                    <!-- PROJECT META -->
+                    <ul>
+                      {% if project.area %}
+                      <li>
+                        <a href="{% url 'project-detail' project.slug %}">
+                          <img src="{% static 'assets/img/icons/sqare1.svg' %}">
+                          {{ project.area }}
+                        </a>
+                      </li>
+                      {% endif %}
+
+                      {% if project.bedrooms %}
+                      <li>
+                        <a href="{% url 'project-detail' project.slug %}">
+                          <img src="{% static 'assets/img/icons/bed1.svg' %}">
+                          {{ project.bedrooms }} Bedrooms
+                        </a>
+                      </li>
+                      {% endif %}
+
+                      {% if project.bathrooms %}
+                      <li>
+                        <a href="#">
+                          <img src="{% static 'assets/img/icons/bath1.svg' %}">
+                          {{ project.bathrooms }} Bathrooms
+                        </a>
+                      </li>
+                      {% endif %}
+                    </ul>
+
+                    <div class="space32"></div>
+
+                    <!-- CTA -->
+                    <div class="btn-area">
+                      <div class="name-area">
+                        <div class="text">
+                        </div>
+                      </div>
+                      <div class="btn-area">
+                        <a href="{% url 'project-detail' project.slug %}" class="nm-btn">
+                          View Project
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                {% endfor %}
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="d-block d-lg-none">
+          <div class="mobile-project-slider-active testimonial-slider-area">
+            {% for project in featured_projects %}
+            <div class="project-card d-flex flex-column h-100">
+                <div class="project-img flex-shrink-0" style="height: 220px;">
+                </div>
+                
+                <div class="project-content d-flex flex-column flex-grow-1 p-3 p-md-4">
+                    <!-- Category -->
+                    <span class="project-category align-self-start">{{ project.get_category_display }}</span>
+                    
+                    <!-- Info list -->
+                    <ul class="project-info list-unstyled d-flex flex-wrap gap-2 my-3 flex-shrink-0">
+                        <!-- Info items remain same -->
+                        {% if project.area %}
+                        <li><a class="project-tags" href="#"><img src="{% static 'assets/img/icons/sqare1.svg' %}">{{ project.area }} sq.ft</a></li>
+                        {% endif %}
+                        {% if project.bedrooms %}
+                        <li><a class="project-tags" href="#"><img src="{% static 'assets/img/icons/bed1.svg' %}">{{ project.bedrooms }} Bedrooms</a></li>
+                        {% endif %}
+                        {% if project.bathrooms %}
+                        <li><a class="project-tags" href="#"><img src="{% static 'assets/img/icons/bath1.svg' %}">{{ project.bathrooms }} Bathrooms</a></li>
+                        {% endif %}
+                    </ul>
+                    
+                    <!-- Title - allows growth -->
+                    <a href="{% url 'project-detail' project.slug %}" class="project-title text-decoration-none text-dark fs-5 fw-semibold mb-2 flex-grow-1">
+                        {{ project.title }}
+                    </a>
+                    
+                    <!-- Location -->
+                    <div class="project-location text-secondary small mb-3 flex-shrink-0">
+                        <i class="fa-solid fa-location-dot"></i> {{ project.location }}
+                    </div>
+
+                    <!-- Button at bottom -->
+                    <a href="{% url 'project-detail' project.slug %}" class="theme-btn1 align-self-start mt-auto" style="padding: 8px 16px; font-size: 14px;">
+                        View Details
+                        <!-- SVG arrows remain same -->
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+          
+          <!-- Mobile Controls -->
+          <div class="mobile-controls-wrapper mt-4">
+            <div class="mobile-controls-inner">
+                <div class="slider-nav">
+                    <button class="mobile-project-prev">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </button>
+                    <button class="mobile-project-next">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </button>
+                </div>
+
+                <a href="#contact" class="theme-btn3">
+                  View All Projects
+                  <span class="arrow1">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg>
+                  </span>
+                  <span class="arrow2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg>
+                  </span>
+                </a>
+                
+            </div>
+        </div>
+
+          <div class="space30"></div>
+        </div>
+
+          <!-- SLIDER ARROWS (Hidden on mobile) -->
+          <div class="testimonial-arrows d-none d-lg-block">
+            <div class="testimonial-prev-arrow">
+              <button><i class="fa-solid fa-angle-left"></i></button>
+            </div>
+            <div class="testimonial-next-arrow">
+              <button><i class="fa-solid fa-angle-right"></i></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== ITEMS AREA ENDS =======-->
+
+  <style>
+    /* Mobile Controls Container */
+
+        .mobile-controls-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Slider Navigation */
+        .slider-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .slider-nav button {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--ztc-bg-bg-5);
+            background: var(--ztc-bg-bg-5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--ztc-text-text-1);
+
+        }
+
+        .slider-nav button:hover {
+            background: var(--ztc-text-text-5);
+            border-color: var(--ztc-text-text-5);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .slider-nav button:active {
+            transform: scale(0.95);
+        }
+  </style>
+
+
+  <!--===== HOW WE WORK STARTS =======-->
+  <div class="process-section-area sp1"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg1.webp' %});
+    background-size: cover;">
+
+    <div class="container">
+
+      <!-- Heading -->
+      <div class="row">
+        <div class="col-lg-7 m-auto text-center">
+          <div class="heading1 space-margin60">
+            <h5>Our Process</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">How We Execute Projects</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Cards -->
+      <div class="row g-4">
+
+        <!-- Step 1 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="process-card text-center">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span class="step-number">01</span>
+            <h4>Project Assessment & Planning</h4>
+            <p>
+              Detailed study of client requirements, site conditions,
+              scope, timelines, and budget to develop a clear execution plan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="process-card text-center">
+            <i class="fa-solid fa-drafting-compass"></i>
+            <span class="step-number">02</span>
+            <h4>Engineering & Approvals</h4>
+            <p>
+              Finalization of drawings, BOQs, materials, and statutory
+              approvals before commencement of construction activities.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="process-card text-center">
+            <i class="fa-solid fa-helmet-safety"></i>
+            <span class="step-number">03</span>
+            <h4>Execution & Supervision</h4>
+            <p>
+              Structured execution by skilled teams with continuous
+              supervision, safety enforcement, and quality control checks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="process-card text-center">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span class="step-number">04</span>
+            <h4>Completion & Handover</h4>
+            <p>
+              Final inspection, testing, documentation, and smooth
+              handover of the project within agreed timelines.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="row mt-5">
+        <div class="col-lg-12 text-center">
+          <a href="{% url 'contact' %}" class="theme-btn3">
+            Start Your Project
+            <span class="arrow1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+              </svg>
+            </span>
+            <span class="arrow2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== HOW WE WORK ENDS =======-->
+
+
+
+  <!--===== TESTIMONIAL AREA STARTS =======-->
+  <div class="testimonial1-section-area sp1"
+    style="background-image: url({% static 'assets/img/all-images/bg/bg1.webp' %});
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;">
+
+    <div class="container">
+
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="testimonial-header space-margin60 heading1">
+            <h5 data-aos="fade-left" data-aos-duration="800">Client Feedback</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">Trusted by Clients & Partners</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="testimonialmain-slider">
+            <div class="row align-items-stretch">
+
+              <div class="col-lg-5">
+                <div class="images-area2 slider2">
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi1.webp' %}" alt="Client Project">
+                  </div>
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi2.webp' %}" alt="Construction Work">
+                  </div>
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi3.webp' %}" alt="Completed Building">
+                  </div>
+                  <div class="img1 image-anime">
+                    <img src="{% static 'assets/img/all-images/testimonial/testi4.webp' %}" alt="Interior Finish">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="testimonial-slider-area slider1">
+
+                  {% for testimonial in testimonials %}
+                  <div class="testimonial-box">
+                    <img src="{% static 'assets/img/icons/quoto-icon1.svg' %}" alt="quote">
+                    <div class="space16"></div>
+                    <p>
+                      {{ testimonial.review }}
+                    </p>
+                    <div class="space32"></div>
+                    <div class="test-images">
+                      <div class="auhtor-area">
+                        <div class="img1 profile-avatar">
+                          {{ testimonial.name|first|upper }}
+                        </div>
+
+                        <div class="text">
+                          <a href="#">{{ testimonial.name }}</a>
+                          <div class="space10"></div>
+                          <p>{{ testimonial.client_description }}</p>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+
+                </div>
+
+                <div class="testimonial-arrows">
+                  <div class="prev-arrow">
+                    <button><i class="fa-solid fa-angle-left"></i></button>
+                  </div>
+                  <div class="next-arrow">
+                    <button><i class="fa-solid fa-angle-right"></i></button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--===== TESTIMONIAL AREA ENDS =======-->
+
+
+
+
+  <!--===== BLOG AREA STARTS =======-->
+  <div class="blog2-section-area sp2">
+    <div class="container">
+
+      <div class="row align-items-center">
+        <div class="col-lg-9">
+          <div class="testimonial-header space-margin60 heading1">
+            <h5 data-aos="fade-left" data-aos-duration="800">Insights & Knowledge</h5>
+            <div class="space20"></div>
+            <h2 class="text-anime-style-3">Engineering Insights & Construction Updates</h2>
+          </div>
+        </div>
+        <div class="col-lg-3 d-none d-lg-flex align-items-center justify-content-lg-end justify-content-start">
+          <a href="{% url 'blogs' %}" class="theme-btn3 ms-lg-auto">
+            View All Posts
+            <span class="arrow1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+              </svg>
+            </span>
+            <span class="arrow2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+
+      <!-- DESKTOP VIEW (Grid) -->
+      <div class="row d-none d-lg-flex">
+        {% for blog in blogs %}
+        <div class="col-lg-4 col-md-6">
+          <div class="blog-single-boxarea h-100 d-flex flex-column">
+            <div class="img1 image-anime" style="height: 240px; width: 100%; overflow: hidden;">
+              <img src="{% if blog.main_image %}{{ blog.main_image.url }}{% else %}https://placehold.co/600x400{% endif %}" 
+                   alt="{{ blog.title }}" 
+                   style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="content-area flex-grow-1 d-flex flex-column">
+  
+              <!-- Author and Date Section with Font Awesome -->
+              <div class="blog-meta mb-3">
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                  <!-- Date -->
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="fa-regular fa-calendar text-secondary"></i>
+                    <span class="text-secondary small">{{ blog.date|date:"d F Y" }}</span>
+                  </div>
+                  
+                  <!-- Separator -->
+                  <span class="text-muted">•</span>
+                  
+                  <!-- Author -->
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="fa-regular fa-user text-secondary"></i>
+                    <span class="text-secondary small">By Cuezone</span>
+                  </div>
+                </div>
+              </div>
+            
+              <!-- Blog Title -->
+              <a href="{% url 'blog-detail' blog.slug %}" class="head">{{ blog.title }}</a>
+              <div class="space20"></div>
+              
+              <!-- Excerpt -->
+              <p>{{ blog.content|striptags|truncatewords:10 }}</p>
+              
+              <!-- Read More Button -->
+              <a href="{% url 'blog-detail' blog.slug %}" class="readmore mt-auto">Read More</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- MOBILE VIEW (Slider) -->
+      <div class="d-block d-lg-none">
+          <div class="mobile-blog-slider-active testimonial-slider-area mb-2">
+            {% for blog in blogs %}
+             <div class="blog-single-boxarea d-flex flex-column h-100 ">
+                <div class="img1 image-anime flex-shrink-0" style="height: 240px; width: 100%; overflow: hidden;">
+                  <img src="{% if blog.main_image %}{{ blog.main_image.url }}{% else %}https://placehold.co/600x400{% endif %}" 
+                       alt="{{ blog.title }}" 
+                       style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="content-area d-flex flex-column flex-grow-1 p-3">
+  
+                  <!-- Author and Date Section -->
+                  <div class="blog-meta mb-2">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                      <!-- Date -->
+                      <div class="d-flex align-items-center gap-1">
+                        <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                        <span class="text-muted small">{{ blog.date|date:"d M Y" }}</span>
+                      </div>
+                      
+                      <!-- Separator -->
+                      <span class="text-muted small">•</span>
+                      
+                      <!-- Author -->
+                      <div class="d-flex align-items-center gap-1">
+                        <i class="fa-regular fa-user fa-xs text-muted"></i>
+                        <span class="text-muted small">{{ blog.author }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="space8"></div>
+                  
+                  <!-- Blog Title -->
+                  <a href="{% url 'blog-detail' blog.slug %}" class="head">{{ blog.title }}</a>
+                  
+                  <div class="space14"></div>
+
+                  <!-- Read More Button -->
+                  <a href="{% url 'blog-detail' blog.slug %}" class="readmore mt-auto d-inline-flex align-items-center gap-1">
+                    Read More <i class="fa-solid fa-arrow-right fa-xs"></i>
+                  </a>
+                </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- Mobile Controls -->
+          <div class="mobile-controls-wrapper mt-4 mb-4">
+            <div class="mobile-controls-inner">
+                <div class="slider-nav">
+                    <button class="mobile-blog-prev">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </button>
+                    <button class="mobile-blog-next">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </button>
+                </div>
+
+                <a href="#" class="theme-btn3">
+                  View All Posts
+                  <span class="arrow1">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg>
+                  </span>
+                  <span class="arrow2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg>
+                  </span>
+                </a>
+                
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== BLOG AREA ENDS =======-->
+
+
+
+
+  {% include 'components/footer.html' %}
+
+</body>
+
+</html>

@@ -1,0 +1,474 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Our Projects | Completed Construction Works | Cuezone Infra</title>
+
+  {% include 'components/header.html' %}
+  <style>
+      /* Mobile Filter Trigger */
+      .mobile-filter-trigger {
+          display: none;
+          width: 100%;
+          padding: 15px;
+          background: var(--ztc-text-text-5);
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-weight: 600;
+          margin-bottom: 30px;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 16px;
+      }
+
+      @media (max-width: 991px) {
+          .mobile-filter-trigger {
+              display: flex;
+          }
+      }
+
+      /* Bottom Sheet Styles */
+      .sheet-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0,0,0,0.5);
+          z-index: 9998;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+      }
+
+      .sheet-overlay.active {
+          opacity: 1;
+          visibility: visible;
+      }
+
+      .filter-bottom-sheet {
+          position: fixed;
+          bottom: -100%;
+          left: 0;
+          width: 100%;
+          background: white;
+          z-index: 9999;
+          border-radius: 20px 20px 0 0;
+          padding: 24px;
+          box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
+          transition: bottom 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+          max-height: 80vh;
+          display: flex;
+          flex-direction: column;
+      }
+
+      .filter-bottom-sheet.active {
+          bottom: 0;
+      }
+
+      .sheet-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+          padding-bottom: 15px;
+          border-bottom: 1px solid #eee;
+      }
+
+      .sheet-header h3 {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 700;
+      }
+
+      .close-sheet {
+          background: none;
+          border: none;
+          font-size: 24px;
+          color: #555;
+          padding: 5px;
+      }
+
+      .sheet-content {
+          overflow-y: auto;
+          flex: 1;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          justify-content: center;
+          padding-top: 10px;
+      }
+
+      .filter-sheet-link {
+          display: inline-flex;
+          align-items: center;
+          padding: 8px 20px;
+          border: 1px solid var(--ztc-text-text-5);
+          border-radius: 30px;
+          color: var(--ztc-text-text-5);
+          text-decoration: none !important;
+          font-weight: 500;
+          font-size: 14px;
+          background: transparent;
+          transition: all 0.3s;
+      }
+
+      .filter-sheet-link.active,
+      .filter-sheet-link:hover {
+          background: var(--ztc-text-text-5);
+          color: var(--ztc-text-text-1) !important;
+          border-color: var(--ztc-text-text-5);
+          font-weight: 600;
+      }
+
+      .project-card {
+           margin-bottom: 30px;
+           border-radius: 8px;
+           overflow: hidden;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+           background: #fff;
+           transition: transform 0.3s ease;
+      }
+      .project-card:hover {
+          transform: translateY(-5px);
+      }
+     .project-img {
+         height: 250px;
+         background-color: #eee;
+         position: relative;
+         overflow: hidden;
+     }
+     .project-img img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         transition: transform 0.5s ease;
+     }
+     .project-card:hover .project-img img {
+         transform: scale(1.05);
+     }
+     .project-content {
+         padding: 20px;
+     }
+     .project-category {
+         font-size: 12px;
+         text-transform: uppercase;
+         letter-spacing: 1px;
+         color: #888;
+         margin-bottom: 8px;
+         display: block;
+     }
+     .project-title {
+         font-size: 18px;
+         font-weight: 700;
+         color: #111;
+         margin-bottom: 10px;
+         display: block;
+     }
+
+     .project-title:hover {
+         color: var(--ztc-text-text-5);
+     }
+     .project-location {
+         font-size: 14px;
+         color: #555;
+         display: flex;
+         align-items: center;
+         gap: 5px;
+     }
+     .project-status {
+         position: absolute;
+         top: 15px;
+         right: 15px;
+         background: rgba(0,0,0,0.7);
+         color: #fff;
+         padding: 4px 10px;
+         border-radius: 4px;
+         font-size: 11px;
+         text-transform: uppercase;
+     }
+     /* Filter styles */
+     .portfolio-filter {
+         display: flex;
+         justify-content: center;
+         flex-wrap: wrap;
+         gap: 15px;
+         margin-bottom: 40px;
+     }
+     .filter-btn {
+         background: transparent;
+         border: 1px solid var(--ztc-text-text-5);
+         padding: 8px 20px;
+         border-radius: 30px;
+         cursor: pointer;
+         transition: all 0.3s;
+         color: var(--ztc-text-text-5);
+     }
+     .filter-btn:hover, .filter-btn.active {
+         background: var(--ztc-text-text-5);
+         color: var(--ztc-text-text-1);
+     }
+     .project-tags {
+        color: var(--ztc-text-text-3);
+        font-family: var(--ztc-family-font1);
+        font-size: 12px;
+        font-style: normal;
+        font-weight: var(--medium);
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.4s;
+        border-radius: 110px;
+        border: 1px solid rgba(13, 15, 24, 0.1);
+        padding: 6px 10px;
+     }
+
+     .project-tags img {
+         width: 12px;
+         height: auto;
+         margin-right: 0;
+     }
+
+     .project-info {
+        padding: 0;
+        margin: 0 0 15px 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+     }
+
+     .project-info li {
+        display: inline-block;
+     }
+     
+     .project-tags:hover {
+        color: var(--ztc-text-text-5);
+    }
+  </style>
+</head>
+
+<body class="homepage2-body">
+  {% include 'components/loader.html' %}
+  {% include 'components/navbar.html' %}
+
+  <!--===== HERO AREA STARTS =======-->
+  <div class="hero-inner-section-area-sidebar">
+    <img src="{% static 'assets/img/all-images/hero/hero-project.webp' %}" alt="cuezoneinfra" class="hero-img1">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="hero-header-area text-center">
+            <a href="{% url 'home' %}">Home <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+              </svg> Portfolio</a>
+            <div class="space24"></div>
+            <h1>Our Projects</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== HERO AREA ENDS =======-->
+
+  <!--===== PORTFOLIO AREA STARTS =======-->
+  <div class="portfolio-section sp1">
+    <div class="container">
+      
+      
+      <!-- Mobile Trigger -->
+      <button class="mobile-filter-trigger" onclick="openFilterSheet()">
+        <span>
+            <i class="fa-solid fa-filter me-2"></i> 
+            {% if not current_category or current_category == 'all' %}All Projects
+            {% elif current_category == 'civil' %}Civil & Structural
+            {% elif current_category == 'infrastructure' %}Infrastructure
+            {% elif current_category == 'commercial' %}Commercial
+            {% elif current_category == 'industrial' %}Industrial
+            {% elif current_category == 'residential' %}Residential
+            {% elif current_category == 'government' %}Government / PSU
+            {% elif current_category == 'renovation' %}Renovation
+            {% else %}Filter Projects{% endif %}
+        </span>
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+
+      <div class="portfolio-filter d-none d-lg-flex">
+        <a href="?category=all"
+          class="filter-btn {% if not current_category or current_category == 'all' %}active{% endif %}">
+          All
+        </a>
+
+        <a href="?category=civil"
+          class="filter-btn {% if current_category == 'civil' %}active{% endif %}">
+          Civil & Structural
+        </a>
+
+        <a href="?category=infrastructure"
+          class="filter-btn {% if current_category == 'infrastructure' %}active{% endif %}">
+          Infrastructure
+        </a>
+
+        <a href="?category=commercial"
+          class="filter-btn {% if current_category == 'commercial' %}active{% endif %}">
+          Commercial
+        </a>
+
+        <a href="?category=industrial"
+          class="filter-btn {% if current_category == 'industrial' %}active{% endif %}">
+          Industrial
+        </a>
+
+        <a href="?category=residential"
+          class="filter-btn {% if current_category == 'residential' %}active{% endif %}">
+          Residential
+        </a>
+
+        <a href="?category=government"
+          class="filter-btn {% if current_category == 'government' %}active{% endif %}">
+          Government / PSU
+        </a>
+
+        <a href="?category=renovation"
+          class="filter-btn {% if current_category == 'renovation' %}active{% endif %}">
+          Renovation
+        </a>
+      </div>
+
+
+      <div class="row">
+        {% for project in projects %}
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                 <div class="project-img">
+                     <a href="{% url 'project-detail' project.slug %}">
+                         {% if project.main_image %}
+                            <img src="{{ project.main_image.url }}" alt="{{ project.title }}">
+                         {% else %}
+                            <img src="https://placehold.co/600x400?text=No+Image" alt="{{ project.title }}">
+                         {% endif %}
+                     </a>
+                     <span class="project-status">{{ project.get_status_display }}</span>
+                 </div>
+                 <div class="project-content">
+                     <span class="project-category">{{ project.get_category_display }}</span>
+                     <ul class="project-info">
+                        {% if project.area %}
+                        <li><a class="project-tags" href="#"><img src="{% static 'assets/img/icons/sqare1.svg' %}">{{ project.area }} sq.ft</a></li>
+                        {% endif %}
+                        {% if project.bedrooms %}
+                        <li><a class="project-tags" href="#"><img src="{% static 'assets/img/icons/bed1.svg' %}">{{ project.bedrooms }} Bedrooms</a></li>
+                        {% endif %}
+                        {% if project.bathrooms %}
+                        <li><a class="project-tags" href="#"><img src="{% static 'assets/img/icons/bath1.svg' %}">{{ project.bathrooms }} Bathrooms</a></li>
+                        {% endif %}
+                      </ul>
+                     <a href="{% url 'project-detail' project.slug %}" class="project-title">{{ project.title }}</a>
+                     <div class="project-location">
+                         <i class="fa-solid fa-location-dot"></i> {{ project.location }}
+                     </div>
+                     <div class="space16"></div>
+                     <a href="{% url 'project-detail' project.slug %}" class="theme-btn1" style="padding: 8px 16px; font-size: 14px;">View Details
+
+                      <span class="arrow1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                          <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                        </svg>
+                      </span>
+                      <span class="arrow2">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                          <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                        </svg>
+                      </span>
+                     </a>
+                 </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-lg-12 text-center">
+            <h3>No projects found.</h3>
+            <p>We are currently updating our portfolio. Please check back later.</p>
+        </div>
+        {% endfor %}
+      </div>
+      
+      {% if projects.has_other_pages %}
+      <div class="row">
+        <div class="col-lg-12">
+            <div class="pagination-area">
+                <div class="space60"></div>
+                <nav aria-label="Page navigation example">
+                    <ul>
+                        {% if projects.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ projects.previous_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}" aria-label="Previous">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        {% for i in projects.paginator.page_range %}
+                            {% if projects.number == i %}
+                            <li class="page-item"><a class="page-link active" href="#">{{ i }}</a></li>
+                            {% else %}
+                            <li class="page-item"><a class="page-link" href="?page={{ i }}{% if current_category %}&category={{ current_category }}{% endif %}">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if projects.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ projects.next_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}" aria-label="Next">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <!--===== PORTFOLIO AREA ENDS =======-->
+
+  {% include 'components/footer.html' %}
+
+  <!-- Filter Bottom Sheet -->
+  <div class="sheet-overlay" onclick="closeFilterSheet()"></div>
+  <div class="filter-bottom-sheet">
+    <div class="sheet-header">
+        <h3>Filter Projects</h3>
+        <button class="close-sheet" onclick="closeFilterSheet()">&times;</button>
+    </div>
+    <div class="sheet-content">
+        <a href="?category=all" class="filter-sheet-link {% if not current_category or current_category == 'all' %}active{% endif %}">All</a>
+        <a href="?category=civil" class="filter-sheet-link {% if current_category == 'civil' %}active{% endif %}">Civil & Structural</a>
+        <a href="?category=infrastructure" class="filter-sheet-link {% if current_category == 'infrastructure' %}active{% endif %}">Infrastructure</a>
+        <a href="?category=commercial" class="filter-sheet-link {% if current_category == 'commercial' %}active{% endif %}">Commercial</a>
+        <a href="?category=industrial" class="filter-sheet-link {% if current_category == 'industrial' %}active{% endif %}">Industrial</a>
+        <a href="?category=residential" class="filter-sheet-link {% if current_category == 'residential' %}active{% endif %}">Residential</a>
+        <a href="?category=government" class="filter-sheet-link {% if current_category == 'government' %}active{% endif %}">Government / PSU</a>
+        <a href="?category=renovation" class="filter-sheet-link {% if current_category == 'renovation' %}active{% endif %}">Renovation</a>
+    </div>
+  </div>
+
+  <script>
+    function openFilterSheet() {
+        document.querySelector('.filter-bottom-sheet').classList.add('active');
+        document.querySelector('.sheet-overlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeFilterSheet() {
+        document.querySelector('.filter-bottom-sheet').classList.remove('active');
+        document.querySelector('.sheet-overlay').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+  </script>
+
+</body>
+</html>

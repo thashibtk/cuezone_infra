@@ -1,0 +1,221 @@
+{% load static %}
+
+<style>
+  /* Footer Contact – Modern Alignment */
+  .footer-contact {
+    margin-top: 24px;
+  }
+
+  .footer-contact .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: #111;
+    text-decoration: none;
+    line-height: 1.5;
+  }
+
+  .footer-contact .contact-item i {
+    font-size: 16px;
+    color: var(--ztc-text-text-5);
+    margin-top: 3px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .footer-contact .contact-item:hover {
+    color: var(--ztc-text-text-5);
+  }
+
+  .footer-logoarea img {
+    max-width: 160px;
+  }
+
+  .footer-content2 ul li a {
+    font-size: 15px;
+  }
+
+  .copyright p {
+    font-size: 14px;
+    color: #666;
+  }
+</style>
+
+<!--===== CTA AREA STARTS =======-->
+<div class="cta1-section-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="cta-bg-area"
+          style="background-image: url({% static 'assets/img/all-images/bg/cta-bg1.webp' %});
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;">
+
+          <div class="row align-items-center">
+            <div class="col-lg-7">
+              <div class="cta-header">
+                <h2 class="text-anime-style-3">
+                  Planning a Construction or Infrastructure Project?
+                </h2>
+                <div class="space16"></div>
+                <p>
+                  Cuezone Infra delivers reliable civil, commercial, industrial,
+                  and infrastructure projects with a focus on quality execution,
+                  safety standards, and timely delivery.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="btn-area1 text-center">
+                <a href="{% url 'contact' %}" class="theme-btn3">
+                  Talk to Our Experts
+                  <span class="arrow1">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                      width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg>
+                  </span>
+                  <span class="arrow2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                      width="24" height="24" fill="currentColor">
+                      <path d="M12 13H4V11H12V4L20 12L12 20V13Z"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--===== CTA AREA ENDS =======-->
+
+
+<!--===== FOOTER AREA STARTS =======-->
+<div class="footer2-section-area">
+  <div class="container">
+
+    <div class="row">
+
+      <!-- Company Info -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-logoarea">
+          <img src="{% static 'assets/img/logo/logo.png' %}" alt="Cuezone Infra">
+
+          <p class="mt-3">
+            Cuezone Infra is a civil and infrastructure construction company
+            delivering dependable residential, commercial, industrial, and
+            public sector projects across Kerala.
+          </p>
+
+          <div class="footer-contact">
+            <a href="tel:+919995880884" class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99958 80884</span>
+            </a>
+
+            <a href="mailto:info@cuezoneinfra.in" class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>info@cuezoneinfra.in</span>
+            </a>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>
+                XX/116, Aluva<br>
+                Kochi, Ernakulam<br>
+                Kerala, India
+              </span>
+            </div>
+          </div>
+
+          <div class="space24"></div>
+
+          <ul class="social">
+            <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-4 col-md-6 mt-4">
+        <div class="footer-content2">
+          <h3>Quick Links</h3>
+          <div class="space8"></div>
+          <ul>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'services' %}">Our Services</a></li>
+            <li><a href="{% url 'portfolio' %}">Projects</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'faq' %}">FAQs</a></li>
+            <li><a href="{% url 'privacy-policy' %}">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="col-lg-4 col-md-6 mt-4">
+        <div class="instagram-posts">
+          <h3>Our Location</h3>
+          <div class="space24"></div>
+          <div class="maps">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.8880974011445!2d76.3519563!3d10.108245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080f0062edb275%3A0xffe619a9bfecf3c5!2sCuezone%20Infra%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1767269656063!5m2!1sen!2sin"
+              width="100%" height="260"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="space60"></div>
+
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="copyright text-center">
+          <p>© 2026 Cuezone Infra Pvt Ltd. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!--===== FOOTER AREA ENDS =======-->
+
+
+<!--===== JS SCRIPT LINK =======-->
+<script src="{% static 'assets/js/plugins/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/plugins/fontawesome.js' %}"></script>
+<script src="{% static 'assets/js/plugins/aos.js' %}"></script>
+<script src="{% static 'assets/js/plugins/counter.js' %}"></script>
+<script src="{% static 'assets/js/plugins/chart.js' %}"></script>
+<script src="{% static 'assets/js/plugins/chart-init.js' %}"></script>
+<script src="{% static 'assets/js/plugins/gsap.min.js' %}"></script>
+<script src="{% static 'assets/js/plugins/ScrollTrigger.min.js' %}"></script>
+<script src="{% static 'assets/js/plugins/Splitetext.js' %}"></script>
+<script src="{% static 'assets/js/plugins/sidebar.js' %}"></script>
+<script src="{% static 'assets/js/plugins/swiper-slider.js' %}"></script>
+<script src="{% static 'assets/js/plugins/magnific-popup.js' %}"></script>
+<script src="{% static 'assets/js/plugins/mobilemenu.js' %}"></script>
+<script src="{% static 'assets/js/plugins/owlcarousel.min.js' %}"></script>
+<script src="{% static 'assets/js/plugins/nice-select.js' %}"></script>
+<script src="{% static 'assets/js/plugins/waypoints.js' %}"></script>
+<script src="{% static 'assets/js/plugins/slick-slider.js' %}"></script>
+<script src="{% static 'assets/js/plugins/circle-progress.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
