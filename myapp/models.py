@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 from django.utils.text import slugify
 from .utils import compress_image
 from django_ckeditor_5.fields import CKEditor5Field
@@ -63,6 +64,9 @@ class Service(models.Model):
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self):
+        return reverse('service-detail', kwargs={'slug': self.slug})
+
 class Blog(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True)
@@ -90,6 +94,9 @@ class Blog(models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_absolute_url(self):
+        return reverse('blog-detail', kwargs={'slug': self.slug})
 
 
 class Project(models.Model):
@@ -148,6 +155,9 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_absolute_url(self):
+        return reverse('project-detail', kwargs={'slug': self.slug})
 
 
 class Testimonial(models.Model):
